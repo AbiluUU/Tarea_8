@@ -12,8 +12,9 @@ class InteractionController extends Controller
 {
     public function index()
     {
-        $items = Item::with(['interactions' => function ($query) {
-            $query->where('user_id', Auth::id());
+        $userId = Auth::id() ?? 1; // Fallback para funcionamiento sin login
+        $items = Item::with(['interactions' => function ($query) use ($userId) {
+            $query->where('user_id', $userId);
         }])->get();
 
         return Inertia::render('Items/Index', [
@@ -31,7 +32,7 @@ class InteractionController extends Controller
 
         $interaction = Interaction::updateOrCreate(
             [
-                'user_id' => Auth::id(),
+                'user_id' => Auth::id() ?? 1, // Fallback para funcionamiento sin login
                 'item_id' => $validated['item_id'],
                 'interaction_type' => $validated['interaction_type'] ?? 'rating',
             ],

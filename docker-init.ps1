@@ -32,7 +32,7 @@ Write-Host "✅ MySQL está listo" -ForegroundColor Green
 
 # Copiar .env si no existe
 if (-not (Test-Path "tarea8\.env")) {
-    Write-Host "📝 Creando archivo .env desde ejemplo..." -ForegroundColor Yellow
+    Write-Host "Creando archivo .env desde ejemplo..." -ForegroundColor Yellow
     if (Test-Path "tarea8\.env.docker.example") {
         Copy-Item "tarea8\.env.docker.example" "tarea8\.env"
     } else {
@@ -41,7 +41,7 @@ if (-not (Test-Path "tarea8\.env")) {
 }
 
 # Generar clave de aplicación
-Write-Host "🔑 Generando clave de aplicación..." -ForegroundColor Yellow
+Write-Host "🔑 Generando clave de aplicacion..." -ForegroundColor Yellow
 docker-compose exec -T laravel php artisan key:generate --force 2>&1 | Out-Null
 
 # Ejecutar migraciones
@@ -53,7 +53,7 @@ Write-Host "🌱 Ejecutando seeders..." -ForegroundColor Yellow
 docker-compose exec -T laravel php artisan db:seed --force
 
 # Limpiar y optimizar
-Write-Host "🧹 Optimizando aplicación..." -ForegroundColor Yellow
+Write-Host "🧹 Optimizando aplicacion..." -ForegroundColor Yellow
 docker-compose exec -T laravel php artisan config:cache 2>&1 | Out-Null
 docker-compose exec -T laravel php artisan route:cache 2>&1 | Out-Null
 docker-compose exec -T laravel php artisan view:cache 2>&1 | Out-Null
@@ -84,32 +84,32 @@ if (-not $allRunning) {
 }
 
 Write-Host ""
-Write-Host "✅ Sistema inicializado correctamente!" -ForegroundColor Green
+Write-Host "Sistema inicializado correctamente!" -ForegroundColor Green
 Write-Host ""
-Write-Host "📝 Servicios disponibles:" -ForegroundColor Cyan
+Write-Host "Servicios disponibles:" -ForegroundColor Cyan
 Write-Host "   - Laravel (Nginx): http://localhost:8000"
 Write-Host "   - Vite (HMR): http://localhost:5173"
 Write-Host "   - Python ML API: http://localhost:5000"
 Write-Host "   - MySQL: localhost:3306"
 Write-Host ""
-Write-Host "🔄 Servicios en segundo plano:" -ForegroundColor Cyan
+Write-Host "Servicios en segundo plano:" -ForegroundColor Cyan
 Write-Host "   - Queue Worker: Procesando jobs (incluye reentrenamiento)"
 Write-Host "   - Scheduler: Tareas programadas"
 Write-Host ""
-Write-Host "👤 Credenciales por defecto:" -ForegroundColor Cyan
+Write-Host "Credenciales por defecto:" -ForegroundColor Cyan
 Write-Host "   - Email: test@example.com"
 Write-Host "   - Password: password"
 Write-Host ""
-Write-Host "💡 Comandos útiles:" -ForegroundColor Cyan
+Write-Host "Comandos útiles:" -ForegroundColor Cyan
 Write-Host "   - Ver logs: docker-compose logs -f"
 Write-Host "   - Ver logs de un servicio: docker-compose logs -f queue"
 Write-Host "   - Detener: docker-compose down"
 Write-Host "   - Reiniciar: docker-compose restart"
 Write-Host "   - Reinicializar (elimina datos): docker-compose down -v; docker-compose up -d --build; .\docker-init.ps1"
 Write-Host ""
-Write-Host "🎯 Estado del sistema:" -ForegroundColor Cyan
-Write-Host "   - ✅ Base de datos inicializada con seeders"
-Write-Host "   - ✅ Queue worker activo (reentrenamiento funcionará)"
-Write-Host "   - ✅ Vite activo (hot reload habilitado)"
-Write-Host "   - ✅ Python ML listo para entrenar modelos"
+Write-Host "Estado del sistema:" -ForegroundColor Cyan
+Write-Host "   - Base de datos inicializada con seeders"
+Write-Host "   - Queue worker activo (reentrenamiento funcionará)"
+Write-Host "   - Vite activo (hot reload habilitado)"
+Write-Host "   - Python ML listo para entrenar modelos"
 

@@ -17,7 +17,7 @@ class RecommendationController extends Controller
      */
     public function index(Request $request)
     {
-        $userId = Auth::id();
+        $userId = Auth::id() ?? 1; // Fallback para funcionamiento sin login
         
         // Validar y obtener top_n (máximo 20 según las mejoras de Python)
         $topN = min((int) $request->get('top_n', 5), 20);

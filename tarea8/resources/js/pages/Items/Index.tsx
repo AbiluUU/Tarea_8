@@ -72,19 +72,19 @@ export default function ItemsIndex({ items }: Props) {
     const renderStars = (itemId: number) => {
         const currentRating = ratings[itemId] || 0;
         return (
-            <div className="flex gap-1">
+            <div className="flex gap-1.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                     <button
                         key={star}
                         onClick={() => handleRating(itemId, star)}
                         disabled={loading[itemId]}
-                        className={`text-2xl transition-colors ${
+                        className={`text-2xl leading-none transition-all duration-200 ${
                             star <= currentRating
-                                ? 'text-yellow-400'
-                                : 'text-gray-300 hover:text-yellow-200'
-                        } ${loading[itemId] ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+                                ? 'text-primary drop-shadow-sm'
+                                : 'text-gray-500 hover:text-primary/70'
+                        } ${loading[itemId] ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:scale-105'} disabled:hover:scale-100`}
                     >
-                        ★
+                        ■
                     </button>
                 ))}
             </div>
@@ -97,15 +97,29 @@ export default function ItemsIndex({ items }: Props) {
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold">Items Disponibles</h1>
-                    <Button
-                        onClick={() => router.visit('/recommendations')}
-                        variant="outline"
-                    >
-                        Ver Recomendaciones
-                    </Button>
+                    <div className="flex gap-2">
+                        <Button
+                            onClick={() => router.visit('/items/create')}
+                            variant="secondary"
+                        >
+                            Crear Ítem
+                        </Button>
+                        <Button
+                            onClick={() => router.visit('/items/stats')}
+                            variant="outline"
+                        >
+                            Ver Estadísticas
+                        </Button>
+                        <Button
+                            onClick={() => router.visit('/recommendations')}
+                            variant="outline"
+                        >
+                            Ver Recomendaciones
+                        </Button>
+                    </div>
                 </div>
 
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {items.map((item) => (
                         <Card key={item.id} className="p-4">
                             <div className="space-y-3">

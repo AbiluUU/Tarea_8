@@ -201,14 +201,14 @@ export default function RecommendationsIndex({ recommendations, error }: Props) 
                 )}
 
                 {recommendations.length > 0 ? (
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {recommendations.map((item, index) => (
                             <Card key={item.id} className="p-4">
                                 <div className="space-y-3">
                                     <div className="flex items-start justify-between">
                                         <div>
                                             <div className="flex items-center gap-2">
-                                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                                                <span className="flex h-7 w-7 items-center justify-center rounded-none border-2 bg-secondary text-xs font-bold text-secondary-foreground shadow-[3px_3px_0_hsl(var(--border))]">
                                                     {index + 1}
                                                 </span>
                                                 <h3 className="text-lg font-semibold">{item.title}</h3>
@@ -231,7 +231,7 @@ export default function RecommendationsIndex({ recommendations, error }: Props) 
                                         onClick={() => router.visit('/items')}
                                         variant="outline"
                                         size="sm"
-                                        className="w-full"
+                                        className="w-full rounded-xl"
                                     >
                                         Ver Detalles
                                     </Button>
